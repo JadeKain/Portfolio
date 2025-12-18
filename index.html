@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV-JADE-CELESTINE-KAIN-COFFI.js</title>
+
+  <style>
+
+@font-face {
+  font-family: "KainFont";
+  src: url("Fonts/AlumniSansPinstripe-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KainFont-light";
+  src: url("Fonts/AlumniSans-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900; /* THIS is the key */
+  font-style: normal;
+  font-display: swap;
+}
+
+ header {
+      position: relative;
+      background: linear-gradient(to right,
+          rgb(61, 129, 255) 0%,
+          rgb(255, 139, 67) 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: max(1vh,5vh);
+      line-height: 0.65;
+      font-family: "KainFont", sans-serif;
+
+      animation-duration: 2s;
+      animation-name: fadeAndMoveIn;
+  
+      }
+
+
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: black; 
+    
+    background-image: url('Marble.png'); 
+    background-size: cover;      
+    background-repeat: no-repeat; 
+    background-position: center;  
+    background-blend-mode:multiply;
+    color: white; 
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+
+  }
+
+    .content {
+      position: relative;
+      z-index: 20;
+      margin-left: 2%;
+      max-width: 1600px;
+      animation-duration: 1.5s;
+      animation-name: fadeAndMoveIn;
+    }
+
+   
+
+    @keyframes fadeAndMoveIn 
+    {
+      0% {
+        opacity: 0;
+        transform: translateX(-20%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+@keyframes fadeOut
+  {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+
+    .overlay-text {
+      position: relative;
+      /*background: linear-gradient(90deg, #5BCEFA, #F5A9B8);*/
+      background: linear-gradient(to right,
+          rgb(61, 129, 255) 0%,
+          rgb(255, 139, 67) 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 24px;;
+      font-family: "KainFont-light", sans-serif;
+      line-height: 0.8;
+    }
+
+    .overlay-wrapper {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0%;
+      width: 1200px;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(to right,
+          rgba(0, 0, 0, 0.85) 0%,
+          rgba(0, 0, 0, 0.0) 100%);
+          
+    }
+
+  .overlay-wrapper-glass {
+  position: fixed;
+  inset: 0;
+  width: 1200px;
+  pointer-events: none;
+  z-index: 2;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 40%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 40%,
+    transparent 100%
+  );
+}
+
+
+    #three-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 0;
+    }
+
+    #video-canvas {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100vh;
+      height: auto;
+      max-height: 100vh;
+      z-index: 1;
+      background: black;
+    }
+
+    #bg-video {
+      display: none !important;
+    }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+      "jsm/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+    }
+  }
+  </script>
+
+</head>
+
+<body>
+
+
+  <div class="overlay-wrapper"></div>
+
+
+
+  <div class="content">
+    <header>
+      <h1>JADE CELESTINE KAIN COFFI</h1>
+    </header>
+
+    <div class="overlay-text">
+      <h1>SENIOR TECHNICAL ARTIST || CGI GENERALIST</h1>
+
+      <h1>ABOUT</h1>
+      <P>
+        I am a Senior Technical Artist and CGI generalist,
+        <br>primarily working in Game dev.
+        <br>Currently residing in Hamburg, Germany.
+        <br>After working as a full-time musician,
+        <br>I changed career and joined the games industry in early 2018
+        <br>I have been working as a technical artist since then for different clients
+        <br>in full-time employment on productions
+        <br>spanning from AAA-projects to independent Game titles,
+        <br>as well as non-game projects,
+        <br>3D applications,
+        <br>independent Film productions,
+        <br>music videos and CG illustrations.
+      </P>
+
+      <p>
+        I have had the pleasure to be a part of amazing Teams
+        <br>in a variety of projects and companies,
+        <br>some of which i am allowed to list here.
+        <br>Many Projects i have worked on are currently
+        <br>still under Non-Disclosure-Agreements,
+        <br>keep an eye out for future announcements and Updates.
+      </p>
+
+      <h1>CURRENT EMPLOYMENT</h1>
+      <P>
+
+        Senior Technical Artist |
+        TinyRoar  Hamburg - July. 2024 - Current
+
+      <ul>
+        <li>Review | Guide | Teach; consult other artists, developers and employees at TinyRaor and Third-Parties</li>
+        <li>Game Optimization</li>
+        <li>Visual Shader-Node-Networks for VFX and Game Art</li>
+        <li>Unity Editor Tooling for Art with SideFX Houdini (Houdini Engine for Unity)</li>
+        <li>Unity Editor Custom Editors,Extensions and Tooling within Unity (C#)</li>
+        <li>C# General Scripting for Videogames (Gameplay and other itmes) </li>
+      </ul>
+      </P>
+
+
+
+      <h1>PREVIOUS EMPLOYMENT</h1>
+      <P>
+
+        Technical Artist | 3D Generalist
+        Art Dpt Threaks Hamburg - Aug. 2018 - Mar.2024
+
+      <ul>
+        <li>Review | Guide | Teach; consult other artists, developers and employees at Threaks and Third-Parties</li>
+        <li>Game Rendering and Art Optimization | Internal and External projects</li>
+        <li>3D modelling | Texturing for all projects at Threaks since joining and most Thirdparty Projects</li>
+        <li>Visual Shader-Node-Networks for VFX and Game Art</li>
+        <li>Character and Creature Rigging</li>
+        <li>Character and Creature Animation</li>
+        <li>Cutscene and Gameplay Sequencing and Timelines</li>
+        <li>Game Design</li>
+        <li>Level Art</li>
+        <li>Gameplay VFX</li>
+        <li>Unity Editor Tooling for Art with SideFX Houdini (Houdini Engine for Unity)</li>
+        <li>Unity Editor Custom Editors,Extensions and Tooling within Unity (C#)</li>
+        <li>C# General Scripting for Videogames (Gameplay and other itmes) </li>
+      </ul>
+      </P>
+
+      <h1>PROJECT HISTORY</h1>
+
+     <p>
+        Verdant- To Be Released 
+      <ul>
+        <li>NDA</li>
+        
+      </ul>
+
+
+
+     <p>
+        Lou's Lagoon - To Be Released 
+      <ul>
+        <li>Technical Art | Optimization</li>
+        <li>Unity Tooling for Artists and Optimization</li>
+        <li>Lightmapping</li>
+        <li>Teaching Tech to Artists</li>
+        <li>Extensive Technical write ups, for and in Collaboration with Outsourcers</li>
+        <li>Internal Switch Port</li>
+      </ul>
+
+       <p>
+        Lioba Music: Shivers Music Video - August 2022 
+      <ul>
+        <li>3D Modeling</li>
+        <li>Visual R&D</li>
+        <li>VFX Simulation</li>
+        <li>3D Compositing</li>
+        <li>General Art</li>
+        <li>3D Rendering</li>
+      
+      </ul>
+
+      <p>
+        All I Have Is Time - To Be Released - Full Project Cycle
+      <ul>
+        <li>3D Artist, Modelling | Texturing</li>
+        <li>3D Level Art</li>
+        <li>Tooling for the Art Pipeline with Houdini</li>
+        <li>Art R&D for Style and Development</li>
+        <li>Guidance and Consulting for the Internal Team</li>
+        <li>Technical-Art Game Art and level optimizations</li>
+      </ul>
+
+      Oddworld Soulstorm - 6th April 2021 - Nintendo Switch Port
+      <ul>
+        <li>TA-Work, Profiling and Game Art Optimization</li>
+        <li>Automated Mesh Optimization</li>
+        <li>Lighting and Light Baking</li>
+        <li>Project Cleanup</li>
+        <li>Automated Remodelling | Imposter generation</li>
+        <li>Guided Mesh Decimation</li>
+      </ul>
+
+      Gang Beasts -July. 2021 - Nintendo Switch Port
+      <ul>
+        <li>TA-Postprocessing tweaks and Colour Grading | Visual parity</li>
+        <li>Lighting, Light-Baking</li>
+        <li>Performance Optimization</li>
+      </ul>
+
+      Sonian (Visual R&D Project ) -March.2021
+      <ul>
+        <li>C# Code Gamelogic</li>
+        <li>Sound Design-Audio Integration</li>
+        <li>3D Modelling | Texturing</li>
+        <li>Level Art</li>
+        <li>VFX</li>
+        <li>Lighting</li>
+        <li>Cutscenes</li>
+        </li>
+      </ul>
+      Warhammer 40.000: Battle Sister VR - Dec. 2020 + Post-Launch Support
+      <ul>
+        <li>Game Art Optimization</li>
+        <li>3D Modelling | Texturing</li>
+        <li>3D Level Art</li>
+        <li>Gameplay VFX</li>
+        <li>Shader-Networks (Amplify)</li>
+        <li>Lighting and Light Baking</li>
+        <li>Rigs and Animation</li>
+      </ul>
+
+      Project Morph - Oct. 2020 - Prototype
+      <ul>
+        <li>3D Modelling | Texturing</li>
+        <li>Creature and Character Rigging</li>
+        <li>Gameplay Animation and Integration</li>
+        <li>Gameplay VFX</li>
+        <li>Shader-Networks</li>
+        <li>Game Design</li>
+      </ul>
+
+      Battle Planet - Judgement Day - Oct. 2019 - Full Project Cycle
+      <ul>
+        <li> 3D Modelling | Texturing </li>
+        <li> Character and Creature Rigging</li>
+        <li> Animation and Integration</li>
+        <li> Gameplay VFX</li>
+        <li> Game Design</li>
+      </ul>
+      <ul>
+      Unsung Heroes: The Golden Mask - Jan. 2020 - Full Project Cycle
+      <li>3D Modelling | Texturing</li>
+      <li>Gameplay Animation</li>
+      <li>Cutscene Animations and Timeline work</li>
+      <li>Character Blendshapes</li>
+      </ul>
+
+      And more!  But i am not allowed to talk about it.
+      </p>
+      <h1>
+        CONTACT:
+        <br>JADE.KAIN.COFFI@GMAIL.COM
+      </h1>
+    </div>
+
+    <div style="height: 0vh;"></div>
+  </div>
+
+  <canvas id="three-canvas"></canvas>
+  <canvas id="video-canvas"></canvas>
+
+  <video id="bg-video" src="SiteBackground/PortfolioWebsiteBackgroundVideo.mp4" loop muted autoplay playsinline></video>
+  <img
+    id="video-fallback"
+    src="SiteBackground/PortfolioWebsiteBackgroundStatic.png"
+    hidden
+  />
+
+
+
+  <script type="module">
+  import * as THREE from 'three';
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.Camera();
+
+  const threeCanvas = document.getElementById("three-canvas");
+  const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const video = document.getElementById("bg-video");
+  const videoCanvas = document.getElementById("video-canvas");
+  const vctx = videoCanvas.getContext("2d");
+
+  const fallbackImg = document.getElementById("video-fallback");
+
+  let videoPlaying = false;
+
+
+
+  video.addEventListener("playing", () => {
+    videoPlaying = true;
+  });
+
+  video.addEventListener("pause", () => {
+    videoPlaying = false;
+  });
+
+  video.addEventListener("ended", () => {
+    videoPlaying = false;
+  });
+
+  video.addEventListener("error", () => {
+    videoPlaying = false;
+  });
+
+  video.play().then(() => {
+    videoPlaying = true;
+  }).catch(err => {
+    console.warn("Autoplay blocked:", err);
+    videoPlaying = false;
+  });
+
+
+
+  function resizeVideoCanvas() {
+    const vw = video.videoWidth || fallbackImg.naturalWidth;
+    const vh = video.videoHeight || fallbackImg.naturalHeight;
+
+    if (!vw || !vh) return;
+
+    const aspect = vw / vh;
+
+    let drawW = window.innerWidth;
+    let drawH = drawW / aspect;
+
+    if (drawH > window.innerHeight) {
+      drawH = window.innerHeight;
+      drawW = drawH * aspect;
+    }
+
+    videoCanvas.width = drawW;
+    videoCanvas.height = drawH;
+    videoCanvas.style.width = drawW + "px";
+    videoCanvas.style.height = drawH + "px";
+  }
+
+
+  function drawVideo() {
+    if (
+      videoPlaying &&
+      video.readyState >= 2 &&
+      !video.paused &&
+      !video.ended
+    ) {
+      vctx.drawImage(video, 0, 0, videoCanvas.width, videoCanvas.height);
+    } else if (fallbackImg.complete) {
+      vctx.drawImage(fallbackImg, 0, 0, videoCanvas.width, videoCanvas.height);
+    }
+
+    requestAnimationFrame(drawVideo);
+  }
+
+
+
+  video.addEventListener("loadedmetadata", () => {
+    resizeVideoCanvas();
+  });
+
+  fallbackImg.addEventListener("load", resizeVideoCanvas);
+  window.addEventListener("resize", resizeVideoCanvas);
+
+
+
+  function animate() {
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+  }
+
+  drawVideo();
+  animate();
+</script>
+
+<script>
+  // Disable right-click context menu
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
+  // Optional: block common save shortcuts
+  document.addEventListener("keydown", function (e) {
+    // Ctrl+S / Cmd+S
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+      e.preventDefault();
+    }
+
+    // Ctrl+U (view source)
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "u") {
+      e.preventDefault();
+    }
+
+    // F12 (DevTools)
+    if (e.key === "F12") {
+      e.preventDefault();
+    }
+  });
+</script>
+
+
+</body>
+
+</html>
